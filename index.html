@@ -96,10 +96,15 @@ button{background:none;border:0;cursor:pointer;text-align:inherit}
 .top::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1;background:linear-gradient(rgb(30 8 3 / .82), rgb(30 8 3 / .6) 55%, transparent);pointer-events:none;transition:opacity .35s}
 .top.solid::before{opacity:0}
 .top.solid{background:var(--cocoa);box-shadow:0 1px 0 var(--line-d)}
+.logo{transition:opacity .4s}
+.top.closed .logo{opacity:0;pointer-events:none}
 .logo{font:400 22px/1 var(--disp);letter-spacing:.3em;margin-right:-.3em;text-transform:uppercase;text-decoration:none;color:var(--salmon);padding:12px 0}
 .nav{display:none;gap:clamp(18px, 2.2vw, 34px)}
 .nav a{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font-size:15px;text-decoration:none;transition:color .25s}
-.nav a:hover{color:var(--salmon)}
+.nav a:hover,.nav a[aria-current="true"]{color:var(--salmon)}
+.nav a{position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:1px;background:currentColor;transform:scaleX(0);transition:transform .5s var(--ease)}
+.nav a[aria-current="true"]::after{transform:none}
 .top__end{display:flex;align-items:center;gap:10px}
 .top__cta{display:none}
 .lang{display:flex;border:1px solid var(--line-d);border-radius:12px;padding:3px}
@@ -107,15 +112,34 @@ button{background:none;border:0;cursor:pointer;text-align:inherit}
 .lang button[aria-pressed="true"]{background:var(--salmon);color:var(--cocoa)}
 .lang button:hover{color:var(--milk)}
 .lang button[aria-pressed="true"]:hover{color:var(--cocoa)}
-.burger{width:44px;height:44px;display:grid;place-items:center}
-.burger span{display:block;width:22px;height:1.5px;background:currentColor;box-shadow:0 -7px 0 currentColor}
+.burger{min-height:44px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;padding-left:6px}
+.burger__i{display:flex;gap:3px;height:20px}
+.burger__i i{width:5px;background:var(--salmon);transition:transform .45s var(--ease)}
+.burger__i i:nth-child(2){transform:translateY(-5px)}
+.burger:hover .burger__i i:nth-child(1){transform:translateX(-2px)}
+.burger:hover .burger__i i:nth-child(2){transform:translateY(-9px)}
+.burger:hover .burger__i i:nth-child(3){transform:translateX(2px)}
 @media (min-width:1060px){.nav{display:flex}.top__cta{display:inline-flex}.burger{display:none}}
-.menu{position:fixed;inset:0;z-index:60;background:var(--cocoa);display:flex;flex-direction:column;padding:calc(var(--top-h) + 24px) var(--pad) 32px;gap:32px;visibility:hidden;clip-path:circle(0% at calc(100% - 40px) 35px);transition:clip-path .7s var(--ease),visibility 0s .7s}
-.menu.open{visibility:visible;clip-path:circle(150% at calc(100% - 40px) 35px);transition:clip-path .7s var(--ease)}
-.menu__close{position:absolute;top:13px;right:calc(var(--pad) - 10px);width:44px;height:44px;display:grid;place-items:center}
-.menu nav{display:flex;flex-direction:column;gap:6px}
-.menu nav a{font:400 clamp(36px, 10vw, 52px)/1.15 var(--disp);color:var(--salmon);text-decoration:none}
-.menu__foot{margin-top:auto;display:grid;gap:12px}
+/* меню: занавес закрывается тремя полосами, как в hero */
+.menu{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;justify-content:flex-end;gap:22px;padding:var(--top-h) var(--pad) calc(24px + env(safe-area-inset-bottom));overflow-y:auto;visibility:hidden;transition:visibility 0s .8s}
+.menu.open{visibility:visible;transition:none}
+.menu__strips{position:fixed;inset:0;z-index:-1;display:flex}
+.menu__strips i{flex:1;position:relative;overflow:hidden;background:var(--cocoa);box-shadow:1px 0 0 var(--cocoa);transform:translateY(-101%);transition:transform .7s var(--ease)}
+.menu__strips i:nth-child(2){transform:translateY(101%);transition-delay:.06s}
+.menu__strips i:nth-child(3){transition-delay:.12s}
+.menu.open .menu__strips i{transform:none}
+.menu__strips img{width:100%;height:46%;object-fit:cover;-webkit-mask:linear-gradient(#000 45%, transparent);mask:linear-gradient(#000 45%, transparent)}
+.menu__close{position:absolute;top:13px;right:var(--pad);width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:var(--salmon);color:var(--cocoa)}
+.menu__close{opacity:0;transition:opacity .2s}
+.menu.open .menu__close{opacity:1;transition-delay:.35s}
+.menu nav{display:grid}
+.menu nav a{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line-d);text-decoration:none;font:400 clamp(27px, 7.6vw, 44px)/1.2 var(--disp);color:var(--salmon)}
+.menu nav small{flex:none;font:400 14px/1.2 var(--sans);color:var(--milk-2)}
+.menu nav a[aria-current="true"]{color:var(--milk)}
+.menu nav a,.menu__foot{opacity:0;transform:translateY(18px);transition:opacity .2s,transform .2s}
+.menu.open nav a,.menu.open .menu__foot{opacity:1;transform:none;transition:opacity .5s calc(.32s + var(--n, 5) * .05s),transform .7s calc(.32s + var(--n, 5) * .05s) var(--ease)}
+.menu__foot{display:grid}
+@media (max-height:600px){.menu__strips img{opacity:.25}.menu nav a{padding:5px 0;font-size:26px}}
 
 /* ══════════════ Hero: занавес из трёх образов ══════════════ */
 .hero{position:relative;height:250vh;height:250svh}
@@ -126,15 +150,17 @@ button{background:none;border:0;cursor:pointer;text-align:inherit}
 .hero__h1 .hero__price{font-size:.62em;color:var(--milk);margin-top:.18em}
 .hero__lead{max-width:44ch;color:var(--milk-2)}
 .hero__actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.strips{position:absolute;inset:0;display:none;gap:6px}
+.strips{position:absolute;inset:0;display:none;gap:6px;container-type:inline-size}
 .js .strips{display:flex}
 .strips.gone{pointer-events:none}
 .strip{flex:1;position:relative;overflow:hidden;will-change:transform}
 .strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.strips__hint{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--milk);font-size:14px;text-shadow:0 1px 12px rgb(0 0 0 / .5);pointer-events:none}
-.strips__hint::after{content:"";width:1px;height:44px;background:linear-gradient(var(--milk), transparent);animation:drip 1.8s var(--ease) infinite}
+.strip::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent, rgb(30 8 3 / .8) 80%)}
+.strip__w{position:absolute;z-index:1;left:calc(var(--i) * -1 * (100cqw + 6px) / 3);bottom:calc(104px + env(safe-area-inset-bottom));width:100cqw;text-align:center;font:400 min(31cqw, 36vh)/.74 var(--disp);letter-spacing:.05em;text-indent:.05em;text-transform:uppercase;color:var(--salmon);white-space:nowrap}
+.strips__hint b{font-weight:500;font-size:clamp(14px, 1.3vw, 17px)}
+.strips__hint{position:absolute;left:0;right:0;bottom:env(safe-area-inset-bottom);height:84px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;color:var(--milk);font-size:14px;text-shadow:0 1px 12px rgb(0 0 0 / .5);pointer-events:none}
+.strips__hint::after{content:"";width:1px;flex:1;background:linear-gradient(var(--milk), transparent);animation:drip 1.8s var(--ease) infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.strips__shade{position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(transparent, rgb(30 8 3 / .78) 75%);pointer-events:none}
 
 /* ══════════════ Прайс по мастерам ══════════════ */
 .mk__head{display:grid;gap:18px;margin-bottom:clamp(36px, 5vw, 64px)}
@@ -160,14 +186,20 @@ button{background:none;border:0;cursor:pointer;text-align:inherit}
 .mk__who{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line-d)}
 .mk__name{font:400 clamp(40px, 4.4vw, 64px)/1 var(--disp);color:var(--salmon)}
 .mk__lvl{font-size:14px;color:var(--milk-2)}
-.mk__rows li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line-d)}
+.mk__row{width:100%;display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line-d);transition:color .3s,padding .4s var(--ease),box-shadow .3s}
+.mk__row:hover{color:var(--salmon)}
+.mk__row[aria-pressed="true"]{color:var(--salmon);padding-left:16px;box-shadow:inset 3px 0 0 var(--salmon)}
+@media (max-width:999px){.mk__card{display:none}}
 .mk__rows span{font-size:17px}
 .mk__rows b{font:400 clamp(30px, 3vw, 44px)/1 var(--disp);white-space:nowrap}
 .mk__card.swap .mk__rows b,.mk__card.swap .mk__name{animation:rise .55s var(--ease)}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
 .mk__note{margin-top:18px;font-size:15px;color:var(--milk-2)}
 .mk__card .btn{margin-top:24px;width:100%}
-.mk__photo{display:none}
+.mk__photo{display:none;position:relative}
+.mk__photo img + img{position:absolute;inset:0}
+.cur{animation:cur .8s var(--ease)}
+@keyframes cur{from{clip-path:inset(0 50%)}to{clip-path:inset(0)}}
 @media (min-width:1000px){.mk__photo{display:block;aspect-ratio:3/5}.mk__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}}
 
 /* ══════════════ Цены вкладками ══════════════ */
@@ -240,6 +272,12 @@ button{background:none;border:0;cursor:pointer;text-align:inherit}
   .dy__step:last-child{border-top-color:transparent}
   .dy__step::before{left:0;top:-6px}
 }
+
+/* фото раскрываются от середины, как занавес */
+.js .rvl{clip-path:inset(0 50%);transition:clip-path 1.1s var(--ease)}
+.js .rvl.in{clip-path:inset(0)}
+.sa__text{max-width:none;font:400 clamp(25px, 2.5vw, 36px)/1.32 var(--disp)}
+.sa__text span{opacity:var(--o, .28);transition:opacity .3s}
 
 /* ══════════════ Контакты ══════════════ */
 .vi{display:grid;gap:clamp(28px, 4vw, 64px)}
@@ -350,11 +388,10 @@ button{background:none;border:0;cursor:pointer;text-align:inherit}
 @keyframes turn{to{transform:rotate(360deg)}}
 .seal text{font:400 16px var(--disp);fill:var(--salmon)}
 .seal b{font:400 clamp(30px, 3.4vw, 42px)/1 var(--disp);letter-spacing:.2em;margin-right:-.2em;color:var(--salmon)}
-.ft__grid{display:grid;gap:28px}
-@media (min-width:700px){.ft__grid{grid-template-columns:repeat(3, 1fr)}}
-.ft__grid h3{font-size:14px;font-weight:400;color:var(--milk-2);margin-bottom:10px}
-.ft__grid li + li{margin-top:6px}
-.ft__grid a{display:inline-flex;align-items:center;min-height:44px}
+.ft__grid{display:grid;gap:28px;justify-items:start}
+.ft__nav{display:flex;flex-wrap:wrap;gap:0 28px}
+.ft__nav a{display:flex;align-items:center;min-height:52px;font:400 clamp(24px, 2.6vw, 38px)/1.1 var(--disp);text-decoration:none;transition:color .25s}
+.ft__nav a:hover{color:var(--salmon)}
 .ft__bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;margin-top:clamp(40px, 5vw, 64px);padding-top:20px;border-top:1px solid var(--line-d);font-size:13px;color:var(--milk-2)}
 
 /* ══════════════ Нижняя панель (телефон) ══════════════ */
@@ -377,11 +414,12 @@ html.lock{overflow:hidden}
       <button type="button" data-lang="kk" lang="kk" aria-pressed="false">ҚАЗ</button>
     </div>
     <a class="btn btn--salmon btn--sm top__cta" href="#makeup" data-t="book"></a>
-    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu"><span></span></button>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu"><span id="burger-t"></span><span class="burger__i" aria-hidden="true"><i></i><i></i><i></i></span></button>
   </div>
 </header>
 
 <div class="menu" id="menu">
+  <div class="menu__strips" id="menu-strips" aria-hidden="true"></div>
   <button class="menu__close" id="menu-close"></button>
   <nav id="menu-nav"></nav>
   <div class="menu__foot" id="menu-foot"></div>
@@ -410,7 +448,7 @@ html.lock{overflow:hidden}
           <p class="mk__note" id="mk-note"></p>
           <a class="btn btn--salmon" id="mk-book" href="#makeup"></a>
         </div>
-        <figure class="mk__photo arch" id="mk-photo"></figure>
+        <figure class="mk__photo arch rvl" id="mk-photo"></figure>
       </div>
       <div class="card mkb" id="mkb" aria-labelledby="mkb-t">
         <div class="mkb__head"><h3 class="mkb__t" id="mkb-t"></h3><span class="mkb__lvl" id="mkb-lvl"></span></div>
@@ -443,7 +481,7 @@ html.lock{overflow:hidden}
       <div class="pr__head"><h2 class="h2" id="pr-h2"></h2><p class="muted" id="pr-lead"></p></div>
       <div class="pr__tabs" role="tablist" id="pr-tabs" aria-labelledby="pr-h2"></div>
       <div class="pr">
-        <figure class="pr__photo arch" id="pr-photo"></figure>
+        <figure class="pr__photo arch rvl" id="pr-photo"></figure>
         <div role="tabpanel" id="pr-panel">
           <div id="pr-list"></div>
           <div class="pr__notes" id="pr-notes"></div>
@@ -456,12 +494,12 @@ html.lock{overflow:hidden}
 
   <section class="sec sand" id="salon" aria-labelledby="sa-h2">
     <div class="wrap sa">
-      <figure class="sa__photo arch" id="sa-photo"></figure>
+      <figure class="sa__photo arch rvl" id="sa-photo"></figure>
       <div>
         <h2 class="h2" id="sa-h2"></h2>
         <p class="lead sa__text" id="sa-text"></p>
         <div class="sa__facts" id="sa-facts"></div>
-        <div class="sa__works" id="sa-works"></div>
+        <div class="sa__works rvl" id="sa-works"></div>
       </div>
     </div>
   </section>
@@ -548,9 +586,9 @@ const CONFIG = {
 
   /* макияж: цены по мастерам */
   makeupTypes: [
-    { id: 'day', label: { ru: 'Дневной', kk: 'Күндізгі' } },
-    { id: 'eve', label: { ru: 'Вечерний', kk: 'Кешкі' } },
-    { id: 'bride', label: { ru: 'Свадебный (қалыңдық)', kk: 'Қалыңдық макияжы' } }
+    { id: 'day', label: { ru: 'Дневной', kk: 'Күндізгі' }, photo: { src: 'images/makeup-portrait.webp', pos: '50% 30%', alt: { ru: 'Дневной макияж, сияющая кожа', kk: 'Күндізгі макияж, жарқыраған тері' } } },
+    { id: 'eve', label: { ru: 'Вечерний', kk: 'Кешкі' }, photo: { src: 'images/look-waves.webp', pos: '50% 20%', alt: { ru: 'Вечерний макияж и тёмная волна', kk: 'Кешкі макияж бен қою толқынды шаш' } } },
+    { id: 'bride', label: { ru: 'Свадебный (қалыңдық)', kk: 'Қалыңдық макияжы' }, photo: { src: 'images/look-veil.webp', pos: '35% 40%', alt: { ru: 'Образ невесты с фатой', kk: 'Қалыңдық образы, желекпен' } } }
   ],
   // to: имя в дательном падеже для «Записаться к …»
   makeupMasters: [
@@ -663,11 +701,10 @@ const CONFIG = {
 const UI = {
   ru: {
     title: 'Ажар: макияж и причёска на той и ұзату в Караганде',
-    skip: 'К содержанию', book: 'Записаться', menu: 'Открыть меню', close: 'Закрыть меню', hint: 'Листайте вниз',
+    skip: 'К содержанию', menuT: 'Меню', hMasters: 'мастеров', hTabs: 'разделов', sub: 'Студия макияжа и причёсок, Караганда', book: 'Записаться', menu: 'Открыть меню', close: 'Закрыть меню', hint: 'Листайте вниз',
     nav: { makeup: 'Макияж', prices: 'Цены', salon: 'Студия', day: 'Во сколько прийти', visit: 'Контакты' },
     mkH: 'Макияж: цена зависит от мастера', mkLead: 'Выберите мастера и посмотрите цены на дневной, вечерний и свадебный макияж.',
     mkMasters: 'Мастера макияжа', mkNote: 'Полный образ, макияж + причёска: от 13\u00a0900\u00a0₸.', mkBook: m => 'Записаться к ' + m.to,
-    mkPhoto: 'Вечерний макияж и тёмные волны',
     prH: 'Цены на остальное', prLead: 'Отметьте услугу и соберите заявку.',
     saH: 'Студия', saWorks: 'Что мы делаем',
     dayH: 'Во сколько прийти', dayFor: h => 'приходите к этому времени, если торжество начинается в ' + h, dayQ: 'Когда начинается торжество?',
@@ -678,17 +715,16 @@ const UI = {
     tkT: 'Заявка готова', edit: 'Изменить', ok: 'Понятно',
     eName: 'Напишите имя, чтобы мастер знал, как обращаться', ePhone: 'Номер из 11 цифр, начиная с +7',
     hello: 'Здравствуйте! Хочу записаться в студию «Ажар».', mEvent: 'Повод', mService: 'Услуга', mMaster: 'Мастер', mDate: 'Дата', mTime: 'Время', mName: 'Имя', mPhone: 'Телефон',
-    ftWhere: 'Где', ftHours: 'Часы', ftPay: 'Оплата', ftBottom: 'Студия макияжа и причёсок «Ажар», Караганда', concept: 'Концепт сайта', seal: 'МАКИЯЖ · ШАШ · ТЫРНАҚ · ҚАРАҒАНДЫ · ',
+    ftBottom: 'Студия макияжа и причёсок «Ажар», Караганда', concept: 'Концепт сайта', seal: 'МАКИЯЖ · ШАШ · ТЫРНАҚ · ҚАРАҒАНДЫ · ',
     today: 'сегодня', tomorrow: 'завтра', total: 'Итого', extraHint: 'До 8:00 и после 20:00 доплата +2\u00a0500\u00a0₸, она сразу входит в итог.', extraFor: 'за раннее или позднее время',
     mkbT: m => 'Запись к ' + m.to, eDay: 'Выберите день', eTime: 'Выберите время'
   },
   kk: {
     title: 'Ажар: тойға және ұзатуға макияж бен шаш үлгісі, Қарағанды',
-    skip: 'Мазмұнға өту', book: 'Жазылу', menu: 'Мәзірді ашу', close: 'Мәзірді жабу', hint: 'Төмен айналдырыңыз',
+    skip: 'Мазмұнға өту', menuT: 'Мәзір', hMasters: 'шебер', hTabs: 'бөлім', sub: 'Макияж бен шаш үлгісі студиясы, Қарағанды', book: 'Жазылу', menu: 'Мәзірді ашу', close: 'Мәзірді жабу', hint: 'Төмен айналдырыңыз',
     nav: { makeup: 'Макияж', prices: 'Бағалар', salon: 'Студия', day: 'Қашан келу керек', visit: 'Байланыс' },
     mkH: 'Макияж: бағасы шеберге байланысты', mkLead: 'Шеберді таңдап, күндізгі, кешкі және қалыңдық макияжының бағасын көріңіз.',
     mkMasters: 'Макияж шеберлері', mkNote: 'Толық образ, макияж + шаш үлгісі: 13\u00a0900\u00a0₸-ден.', mkBook: m => 'Жазылу: ' + m.name.kk,
-    mkPhoto: 'Кешкі макияж бен қою толқынды шаш',
     prH: 'Басқа қызметтер бағасы', prLead: 'Қызметті белгілеп, өтінім жинаңыз.',
     saH: 'Студия', saWorks: 'Біз не істейміз',
     dayH: 'Қашан келу керек', dayFor: h => 'той сағат ' + h + '-де басталса, осы уақытқа келіңіз', dayQ: 'Той қашан басталады?',
@@ -699,7 +735,7 @@ const UI = {
     tkT: 'Өтінім дайын', edit: 'Өзгерту', ok: 'Түсінікті',
     eName: 'Шебер қалай жүгінетінін білуі үшін атыңызды жазыңыз', ePhone: '+7-ден басталатын 11 саннан тұратын нөмір',
     hello: 'Сәлеметсіз бе! «Ажар» студиясына жазылғым келеді.', mEvent: 'Себеп', mService: 'Қызмет', mMaster: 'Шебер', mDate: 'Күні', mTime: 'Уақыты', mName: 'Аты', mPhone: 'Телефон',
-    ftWhere: 'Қайда', ftHours: 'Жұмыс уақыты', ftPay: 'Төлем', ftBottom: '«Ажар» макияж бен шаш үлгісі студиясы, Қарағанды', concept: 'Сайт концепті', seal: 'МАКИЯЖ · ШАШ · ТЫРНАҚ · ҚАРАҒАНДЫ · ',
+    ftBottom: '«Ажар» макияж бен шаш үлгісі студиясы, Қарағанды', concept: 'Сайт концепті', seal: 'МАКИЯЖ · ШАШ · ТЫРНАҚ · ҚАРАҒАНДЫ · ',
     today: 'бүгін', tomorrow: 'ертең', total: 'Барлығы', extraHint: '8:00-ге дейін және 20:00-ден кейін +2\u00a0500\u00a0₸, ол бірден бағаға қосылады.', extraFor: 'ерте немесе кеш уақыт үшін',
     mkbT: m => 'Жазылу: ' + m.name.kk, eDay: 'Күнді таңдаңыз', eTime: 'Уақытты таңдаңыз'
   }
@@ -775,7 +811,10 @@ function renderChrome() {
   const links = () => SECTIONS.map(id => h('a', { href: '#' + id, text: T('nav')[id] }));
   $('#nav').replaceChildren(...links());
   $('#nav').setAttribute('aria-label', LANG === 'kk' ? 'Бөлімдер' : 'Разделы');
-  $('#menu-nav').replaceChildren(...links());
+  const hints = { makeup: C.makeupMasters.length + ' ' + T('hMasters'), prices: C.priceTabs.length + ' ' + T('hTabs'), salon: L(C.contacts.city), day: hm(state.start - C.day.lead), visit: '9:00\u201320:00' };
+  $('#menu-nav').replaceChildren(...SECTIONS.map((id, i) => h('a', { href: '#' + id, style: '--n:' + i }, T('nav')[id], h('small', { text: hints[id] }))));
+  if (!$('#menu-strips').children.length) $('#menu-strips').replaceChildren(...C.hero.strips.map(p => h('i', null, h('img', { src: p.src, alt: '', style: 'object-position:' + p.pos }))));
+  set('burger-t', T('menuT')); markNav();
   $('#menu').setAttribute('aria-label', LANG === 'kk' ? 'Мәзір' : 'Меню');
   $('#menu-foot').replaceChildren(h('a', { class: 'btn btn--salmon', href: '#makeup', text: T('book') }));
   $('#burger').setAttribute('aria-label', T('menu'));
@@ -784,6 +823,9 @@ function renderChrome() {
   $('#mbar').replaceChildren(h('a', { class: 'btn btn--salmon', href: '#makeup', text: T('book') }), h('a', { class: 'btn btn--line', href: '#prices', text: T('nav').prices }));
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
 }
+// где мы сейчас: подсветка пункта меню
+let HERE = '';
+function markNav() { document.querySelectorAll('#nav a, #menu-nav a').forEach(a => a.getAttribute('href') === '#' + HERE ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }
 function setupChrome() {
   const menu = $('#menu'), burger = $('#burger');
   const open = v => {
@@ -801,6 +843,9 @@ function setupChrome() {
     const b = hero.getBoundingClientRect().bottom;
     bar.classList.toggle('solid', b < innerHeight * 1.02);
     const k = $('#mkb').getBoundingClientRect();
+    let here = '';
+    for (const id of SECTIONS) if ($('#' + id).getBoundingClientRect().top < innerHeight * .45) here = id;
+    if (here !== HERE) { HERE = here; markNav(); }
     mbar.classList.toggle('show', b < bar.offsetHeight + 1 && !(k.top < innerHeight && k.bottom > 0));
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
@@ -815,8 +860,20 @@ function renderHero() {
   $('#hero-actions').replaceChildren(h('a', { class: 'btn btn--salmon', href: '#makeup', text: T('book') }),
     h('a', { class: 'btn btn--line', href: '#prices', text: T('nav').prices }));
   const strips = $('#strips');
-  strips.replaceChildren(...H.strips.map((s, i) => h('div', { class: 'strip' }, h('img', { src: s.src, alt: '', style: 'object-position:' + s.pos, fetchpriority: i === 1 ? 'high' : 'low', decoding: 'async' }))),
-    h('div', { class: 'strips__shade' }), h('p', { class: 'strips__hint', text: T('hint') }));
+  strips.replaceChildren(...H.strips.map((s, i) => h('div', { class: 'strip', style: '--i:' + i }, h('img', { src: s.src, alt: '', style: 'object-position:' + s.pos, fetchpriority: i === 1 ? 'high' : 'low', decoding: 'async' }), h('span', { class: 'strip__w', text: C.name }))),
+    h('p', { class: 'strips__hint' }, h('b', { text: T('sub') }), T('hint')));
+}
+function setupReveal() {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('.rvl').forEach(el => io.observe(el));
+  let lit = 0;
+  const words = () => {
+    const box = $('#sa-text'), r = box.getBoundingClientRect(), all = box.children;
+    const p = (innerHeight * .88 - r.top) / (innerHeight * .4 + r.height * .5);
+    lit = Math.max(lit, p * all.length); // прочитанное остаётся ярким
+    for (let i = 0; i < all.length; i++) all[i].style.setProperty('--o', lit > i ? 1 : .28);
+  };
+  addEventListener('scroll', words, { passive: true }); words();
 }
 function setupHero() {
   const hero = $('#top'), copy = $('#hero-copy'), strips = $('#strips');
@@ -832,12 +889,12 @@ function setupHero() {
     a.style.transform = 'translateX(' + (-k(p / .7) * 106).toFixed(2) + '%)';
     c.style.transform = 'translateX(' + (k(p / .7) * 106).toFixed(2) + '%)';
     b.style.transform = 'translateY(' + (-k((p - .08) / .72) * 106).toFixed(2) + '%)';
-    const hint = strips.querySelector('.strips__hint'), shade = strips.querySelector('.strips__shade');
-    hint.style.opacity = shade.style.opacity = Math.max(0, 1 - p / .12);
+    strips.querySelector('.strips__hint').style.opacity = Math.max(0, 1 - p / .12);
     const o = k((p - .1) / .6);
     copy.style.setProperty('--co', (.15 + .85 * o).toFixed(3));
     copy.style.setProperty('--cs', (.9 + .1 * o).toFixed(4));
     strips.classList.toggle('gone', p > .78);
+    $('#top-bar').classList.toggle('closed', p < .3);
   };
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(frame); }, { passive: true });
   addEventListener('resize', frame);
@@ -853,18 +910,29 @@ function renderMakeup() {
   const btns = C.makeupMasters.map((m, i) => h('button', { class: 'mk__m', type: 'button', 'aria-pressed': String(i === state.master), onclick: () => pick(i) },
     h('b', { text: L(m.name) }), h('span', { text: L(m.level) })));
   $('#mk-list').replaceChildren(...btns);
-  $('#mk-photo').replaceChildren(h('img', { src: 'images/makeup-portrait.webp', alt: T('mkPhoto'), loading: 'lazy', decoding: 'async' }));
   set('mk-note', T('mkNote'));
   function draw(anim) {
     const m = C.makeupMasters[state.master];
     btns.forEach((b, j) => b.setAttribute('aria-pressed', String(j === state.master)));
     set('mk-name', L(m.name)); set('mk-lvl', L(m.level));
-    $('#mk-rows').replaceChildren(...C.makeupTypes.map(t => h('li', null, h('span', { text: L(t.label) }), h('b', { text: money(num(m[t.id])) }))));
+    $('#mk-rows').replaceChildren(...C.makeupTypes.map(t => h('li', null, h('button', { class: 'mk__row', type: 'button', 'data-v': t.id, onclick: () => setType(t.id) }, h('span', { text: L(t.label) }), h('b', { text: money(num(m[t.id])) })))));
+    markType();
     const b = $('#mk-book'); b.textContent = T('mkBook')(m); b.href = '#mkb';
     if (anim) replay($('#mk-card'));
   }
   function pick(i) { state.master = i; draw(true); drawBooking(); replay($('#mkb')); }
   draw(false);
+}
+
+// вид макияжа: один выбор на карточку, фото и форму записи
+function setType(id) { if (id === BK.type) return; BK.type = id; markType(); drawBooking(); }
+function markType() {
+  pressAll($('#mk-rows'), BK.type);
+  const p = C.makeupTypes.find(t => t.id === BK.type).photo, box = $('#mk-photo'), old = box.lastElementChild;
+  if (old && old.getAttribute('src') === p.src) { old.alt = L(p.alt); return; }
+  const img = h('img', { src: p.src, alt: L(p.alt), style: 'object-position:' + p.pos });
+  if (!old || !box.offsetWidth) { box.replaceChildren(img); return; }
+  img.className = 'cur'; img.addEventListener('animationend', () => { box.replaceChildren(img); img.className = ''; }); box.append(img);
 }
 
 /* ── прайс вкладками ── */
@@ -891,7 +959,7 @@ function renderPrices() {
     state.tab = i; const t = Tb[i];
     btns.forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; });
     panel.setAttribute('aria-labelledby', btns[i].id);
-    $('#pr-photo').replaceChildren(h('img', { src: t.photo.src, alt: L(t.photo.alt), loading: 'lazy', decoding: 'async', style: 'object-position:' + t.photo.pos }));
+    $('#pr-photo').replaceChildren(h('img', { src: t.photo.src, alt: L(t.photo.alt), class: user ? 'cur' : null, decoding: 'async', style: 'object-position:' + t.photo.pos }));
     draw();
     if (user && tabsBox.scrollWidth > tabsBox.clientWidth) {
       const a = btns[i].getBoundingClientRect(), b = tabsBox.getBoundingClientRect();
@@ -907,7 +975,7 @@ function renderPrices() {
 /* ── салон ── */
 function renderSalon() {
   const S = C.salon;
-  set('sa-h2', T('saH')); set('sa-text', L(S.text));
+  set('sa-h2', T('saH')); $('#sa-text').replaceChildren(...L(S.text).split(' ').flatMap(w => [h('span', { text: w }), ' ']));
   $('#sa-photo').replaceChildren(h('img', { src: S.photo.src, alt: L(S.photo.alt), loading: 'lazy', decoding: 'async' }));
   $('#sa-facts').replaceChildren(...S.facts.map(f => h('p', null, h('b', { text: L(f.big) }), h('span', { text: L(f.text) }))));
   $('#sa-works').replaceChildren(...S.works.map(w => h('figure', null, h('img', { src: w.src, alt: L(w.cap), loading: 'lazy', decoding: 'async', style: 'object-position:' + w.pos }), h('figcaption', { text: L(w.cap) }))));
@@ -925,7 +993,7 @@ function renderDay() {
   function draw() {
     const come = state.start - D.lead;
     btns.forEach((b, i) => b.setAttribute('aria-pressed', String(D.starts[i] === state.start)));
-    set('dy-num', hm(come)); set('dy-for', T('dayFor')(hm(state.start))); set('dy-book', T('dayBook')(hm(come)));
+    set('dy-num', hm(come)); const hint = $('#menu-nav a[href="#day"] small'); if (hint) hint.textContent = hm(come); set('dy-for', T('dayFor')(hm(state.start))); set('dy-book', T('dayBook')(hm(come)));
     $('#dy-steps').replaceChildren(...D.steps.map(s => h('li', { class: 'dy__step' }, h('time', { text: hm(come + s.at) }), h('h3', { text: L(s.title) }), h('p', { text: L(s.text) }))));
   }
   $('#dy-book').onclick = () => {
@@ -984,7 +1052,7 @@ function renderBooking() {
 function drawBooking() {
   const m = C.makeupMasters[state.master];
   set('mkb-t', T('mkbT')(m)); set('mkb-lvl', L(m.level));
-  $('#mkb-svc').replaceChildren(...C.makeupTypes.map(t => h('button', { class: 'mkb__svc', type: 'button', role: 'radio', 'aria-checked': String(BK.type === t.id), onclick: () => { BK.type = t.id; drawBooking(); } },
+  $('#mkb-svc').replaceChildren(...C.makeupTypes.map(t => h('button', { class: 'mkb__svc', type: 'button', role: 'radio', 'aria-checked': String(BK.type === t.id), onclick: () => setType(t.id) },
     h('i', { 'aria-hidden': 'true' }), h('span', { text: L(t.label) }), h('b', { text: money(num(m[t.id])) }))));
   drawTotal();
 }
@@ -1064,13 +1132,9 @@ function submit() {
 
 /* ── футер ── */
 function renderFooter() {
-  const K = C.contacts;
   set('seal-text', T('seal'));
-  const col = (title, ...items) => h('div', null, h('h3', { text: title }), h('ul', null, ...items.map(i => h('li', null, i))));
-  $('#ft-grid').replaceChildren(
-    col(T('ftWhere'), L(K.city), h('a', { class: 'link', href: '#makeup', text: T('book') })),
-    col(T('ftHours'), L(K.hours), L(K.early)),
-    col(T('ftPay'), L(K.payments)));
+  $('#ft-grid').replaceChildren(h('nav', { class: 'ft__nav', 'aria-label': T('menuT') }, ...SECTIONS.map(id => h('a', { href: '#' + id, text: T('nav')[id] }))),
+    h('a', { class: 'btn btn--salmon', href: '#makeup', text: T('book') }));
   set('ft-concept', T('concept'));
   set('ft-bottom', T('ftBottom') + ', ' + new Date().getFullYear());
 }
@@ -1092,7 +1156,7 @@ function setLang(l) {
 }
 setupBooking();
 renderAll();
-[setupChrome, setupHero].forEach(fn => { try { fn(); } catch (e) { console.error(fn.name, e); } });
+[setupChrome, setupHero, setupReveal].forEach(fn => { try { fn(); } catch (e) { console.error(fn.name, e); } });
 </script>
 </body>
 </html>
