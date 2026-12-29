@@ -932,7 +932,7 @@ function markType() {
   if (old && old.getAttribute('src') === p.src) { old.alt = L(p.alt); return; }
   const img = h('img', { src: p.src, alt: L(p.alt), style: 'object-position:' + p.pos });
   if (!old || !box.offsetWidth) { box.replaceChildren(img); return; }
-  img.className = 'cur'; img.addEventListener('animationend', () => { box.replaceChildren(img); img.className = ''; }); box.append(img);
+  img.className = 'cur'; img.addEventListener('animationend', () => { while (img.previousSibling) img.previousSibling.remove(); img.className = ''; }); box.append(img);
 }
 
 /* ── прайс вкладками ── */
